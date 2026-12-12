@@ -1,11 +1,13 @@
 import { HttpClient } from "./http/http-client.js";
 import { Agents } from "./resources/agents.js";
 import { Appointments } from "./resources/appointments.js";
+import { Calls } from "./resources/calls.js";
 import { Campaigns } from "./resources/campaigns.js";
 import { Channels } from "./resources/channels.js";
 import { Contacts } from "./resources/contacts.js";
 import { Departments } from "./resources/departments.js";
 import { Labels } from "./resources/labels.js";
+import { Messages } from "./resources/messages.js";
 import { OAuth } from "./resources/oauth.js";
 import { Templates } from "./resources/templates.js";
 import { WhatsappTemplates } from "./resources/whatsapp-templates.js";
@@ -37,6 +39,8 @@ export class OmniderClient {
   readonly campaigns: Campaigns;
   readonly channels: Channels;
   readonly appointments: Appointments;
+  readonly calls: Calls;
+  readonly messages: Messages;
 
   private readonly http: HttpClient;
 
@@ -59,6 +63,8 @@ export class OmniderClient {
     this.campaigns = new Campaigns(this.http);
     this.channels = new Channels(this.http);
     this.appointments = new Appointments(this.http);
+    this.calls = new Calls(this.http);
+    this.messages = new Messages(this.http);
   }
 }
 
