@@ -1,5 +1,6 @@
 import { HttpClient } from "./http/http-client.js";
 import { Agents } from "./resources/agents.js";
+import { Campaigns } from "./resources/campaigns.js";
 import { Contacts } from "./resources/contacts.js";
 import { Departments } from "./resources/departments.js";
 import { Labels } from "./resources/labels.js";
@@ -31,6 +32,7 @@ export class OmniderClient {
   readonly agents: Agents;
   readonly templates: Templates;
   readonly whatsappTemplates: WhatsappTemplates;
+  readonly campaigns: Campaigns;
 
   private readonly http: HttpClient;
 
@@ -50,6 +52,7 @@ export class OmniderClient {
     this.agents = new Agents(this.http);
     this.templates = new Templates(this.http);
     this.whatsappTemplates = new WhatsappTemplates(this.http);
+    this.campaigns = new Campaigns(this.http);
   }
 }
 

@@ -43,3 +43,8 @@ export {
   type ExchangeCodeParams,
   type RefreshParams,
 } from "./resources/oauth.js";
+
+export {
+  Campaigns,
+  type CampaignListParams,
+} from "./resources/campaigns.js";
