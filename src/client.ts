@@ -6,6 +6,7 @@ import { Campaigns } from "./resources/campaigns.js";
 import { Channels } from "./resources/channels.js";
 import { Contacts } from "./resources/contacts.js";
 import { Departments } from "./resources/departments.js";
+import { Emails } from "./resources/emails.js";
 import { Labels } from "./resources/labels.js";
 import { Messages } from "./resources/messages.js";
 import { OAuth } from "./resources/oauth.js";
@@ -41,6 +42,7 @@ export class OmniderClient {
   readonly appointments: Appointments;
   readonly calls: Calls;
   readonly messages: Messages;
+  readonly emails: Emails;
 
   private readonly http: HttpClient;
 
@@ -65,6 +67,7 @@ export class OmniderClient {
     this.appointments = new Appointments(this.http);
     this.calls = new Calls(this.http);
     this.messages = new Messages(this.http);
+    this.emails = new Emails(this.http);
   }
 }
 
