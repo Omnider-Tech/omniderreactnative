@@ -68,3 +68,13 @@ const auth = bootstrap.oauth.createAuthorizationUrl({
 ```
 
 Empty API key is allowed for OAuth bootstrap. PKCE uses pure JS SHA-256 (no `node:crypto`).
+
+## Catalog resources (GET)
+
+| Method | HTTP |
+|--------|------|
+| `labels.list` | `GET /labels` |
+| `departments.list` | `GET /departments` |
+| `agents.list` | `GET /agents` |
+| `templates.list` / `retrieve` | `GET /templates`, `GET /templates/:id` |
+| `whatsappTemplates.list` / `retrieve` | `GET /whatsapp-templates`, `GET /whatsapp-templates/:id` |
