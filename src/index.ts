@@ -53,3 +53,8 @@ export {
   Channels,
   type ChannelListParams,
 } from "./resources/channels.js";
+
+export {
+  Appointments,
+  type AppointmentAvailabilityParams,
+} from "./resources/appointments.js";
