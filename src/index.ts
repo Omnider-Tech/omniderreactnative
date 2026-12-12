@@ -26,3 +26,11 @@ export {
   type ContactListParams,
   type ContactFindParams,
 } from "./resources/contacts.js";
+
+export {
+  OAuth,
+  type AuthorizationUrlResult,
+  type CreateAuthorizationUrlParams,
+  type ExchangeCodeParams,
+  type RefreshParams,
+} from "./resources/oauth.js";

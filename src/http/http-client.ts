@@ -23,6 +23,8 @@ export type HttpRequestOptions = {
   query?: QueryParams;
   body?: JsonValue;
   headers?: Record<string, string>;
+  /** Skip Authorization / X-API-Token (OAuth token endpoint). */
+  public?: boolean;
 };
 
 export type HttpClientOptions = {
@@ -87,10 +89,12 @@ export class HttpClient {
     const method = options.method ?? "GET";
     const headers: Record<string, string> = {
       Accept: "application/json",
-      Authorization: `Bearer ${this.apiKey}`,
-      "X-API-Token": this.apiKey,
       ...options.headers,
     };
+    if (!options.public && this.apiKey) {
+      headers.Authorization = `Bearer ${this.apiKey}`;
+      headers["X-API-Token"] = this.apiKey;
+    }
 
     const init: RequestInit = { method, headers };
 
@@ -153,6 +157,10 @@ export class HttpClient {
 
   post<T = JsonObject>(path: string, body?: JsonValue): Promise<T> {
     return this.request<T>({ method: "POST", path, body });
+  }
+
+  postPublic<T = JsonObject>(path: string, body?: JsonValue): Promise<T> {
+    return this.request<T>({ method: "POST", path, body, public: true });
   }
 
   put<T = JsonObject>(path: string, body?: JsonValue): Promise<T> {

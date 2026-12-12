@@ -49,3 +49,22 @@ npm run build
 | `contacts.upsert` | `PUT /contacts/update` |
 
 Auth: `Authorization: Bearer` + `X-API-Token`. Responses are native maps/dicts/objects.
+
+## OAuth (Authorization Code + PKCE)
+
+```text
+oauth.createAuthorizationUrl  → GET /oauth/authorize (URL + PKCE, sync)
+oauth.exchangeCode            → POST /oauth/token (authorization_code)
+oauth.refresh                 → POST /oauth/token (refresh_token)
+```
+
+```ts
+const bootstrap = new OmniderClient("", { baseUri: "https://rest.omnider.com" });
+const auth = bootstrap.oauth.createAuthorizationUrl({
+  clientId: "my-app",
+  redirectUri: "https://app.example.com/oauth/callback",
+  scope: ["contacts:list"],
+});
+```
+
+Empty API key is allowed for OAuth bootstrap. PKCE uses pure JS SHA-256 (no `node:crypto`).
