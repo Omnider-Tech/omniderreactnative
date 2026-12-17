@@ -31,4 +31,26 @@ describe("OmniderClient channels", () => {
     assert.equal(d.data.is_connected, true);
     assert.equal(new URL(String(fetchMock.mock.calls[1].arguments[0])).pathname, "/channels/ch1/connection");
   });
+
+  it("reads and updates ai settings by section", async () => {
+    fetchMock.mock.mockImplementation(async () => new Response(JSON.stringify({ success: true, data: { channel_id: "ch1" } }), { status: 200, headers: { "Content-Type": "application/json" } }));
+    const client = new OmniderClient("od_test", { baseUri: "https://rest.example.test" });
+    const steps = [
+      ["GET", "/channels/ch1/ai", () => client.channels.ai("ch1"), undefined],
+      ["PATCH", "/channels/ch1/ai", () => client.channels.updateAi("ch1", { ai_persona: { bot_name: "Ada" } }), { ai_persona: { bot_name: "Ada" } }],
+      ["GET", "/channels/ch1/ai/persona", () => client.channels.persona("ch1"), undefined],
+      ["PATCH", "/channels/ch1/ai/persona", () => client.channels.updatePersona("ch1", { bot_name: "Ada" }), { bot_name: "Ada" }],
+      ["GET", "/channels/ch1/ai/auto-label", () => client.channels.autoLabel("ch1"), undefined],
+      ["PATCH", "/channels/ch1/ai/auto-label", () => client.channels.updateAutoLabel("ch1", { enabled: true }), { enabled: true }],
+      ["GET", "/channels/ch1/ai/session-reminder", () => client.channels.sessionReminder("ch1"), undefined],
+      ["PATCH", "/channels/ch1/ai/session-reminder", () => client.channels.updateSessionReminder("ch1", { enabled: true, mode: "fixed", message: "Merhaba" }), { enabled: true, mode: "fixed", message: "Merhaba" }],
+    ];
+    for (const [index, [method, path, call, body]] of steps.entries()) {
+      await call();
+      const [url, init] = fetchMock.mock.calls[index].arguments;
+      assert.equal(new URL(String(url)).pathname, path);
+      assert.equal(init.method, method);
+      if (body) assert.deepEqual(JSON.parse(init.body), body);
+    }
+  });
 });
